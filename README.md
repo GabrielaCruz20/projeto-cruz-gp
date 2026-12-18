@@ -109,6 +109,7 @@ dados_processados <- base_agregada |>
   summarise(
     xco2 = mean(xco2, na.rm = TRUE),
     sif  = mean(sif, na.rm = TRUE),
+    xco2_anom = mean(anom_xco2,na.rm=TRUE),
     .groups = "drop"
   ) |> 
   mutate(date = make_date(year, month, 1))
@@ -118,6 +119,9 @@ min_xco2 <- min(dados_processados$xco2, na.rm = TRUE)
 max_xco2 <- max(dados_processados$xco2, na.rm = TRUE)
 min_sif  <- min(dados_processados$sif, na.rm = TRUE)
 max_sif  <- max(dados_processados$sif, na.rm = TRUE)
+min_xco2_anom <- min(dados_processados$xco2_anom, na.rm = TRUE)
+max_xco2_anom <- max(dados_processados$xco2_anom, na.rm = TRUE)
+
 
 # Funções matemáticas para transformar e destransformar os dados do SIF
 transformar_sif <- function(sif) {
@@ -173,8 +177,18 @@ dados_processados |>
 <figcaption aria-hidden="true">Animação mensal do SIF</figcaption>
 </figure>
 
-![Animação mensal do XCO2](img/xco2/xco2_animacao.gif) \### 3 Análises
-Estatísticas
+<figure>
+<img src="img/xco2/xco2_animacao.gif" alt="Animação mensal do XCO2" />
+<figcaption aria-hidden="true">Animação mensal do XCO2</figcaption>
+</figure>
+
+<figure>
+<img src="img/xco2_anom/anom_xco2_animacao.gif"
+alt="Animação mensal do SIF" />
+<figcaption aria-hidden="true">Animação mensal do SIF</figcaption>
+</figure>
+
+### 3 Análises Estatísticas
 
 #### AGRUPAMENTO XCO2_anom_original
 
